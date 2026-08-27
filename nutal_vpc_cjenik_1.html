@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>NUTAL — Cjenik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:   #3D813F;
+  --green-d: #2a5c2c;
+  --green-l: #4fa352;
+  --green-xl:#e8f5e9;
+  --orange:  #E07020;
+  --orange-l:#f0822a;
+  --orange-bg:#fff4ec;
+  --gray-1:  #1c2021;
+  --gray-2:  #2e3436;
+  --gray-3:  #4a5568;
+  --gray-4:  #718096;
+  --gray-5:  #a0aec0;
+  --gray-6:  #e2e8e4;
+  --gray-7:  #f0f4f1;
+  --paper:   #f5f6f3;
+  --surface: #ffffff;
+  --blue:    #1d4ed8;
+  --blue-bg: #eff6ff;
+  --r: 12px; --r-s: 8px;
+  --sh: 0 1px 4px rgba(0,0,0,.05), 0 4px 16px rgba(0,0,0,.06);
+}
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+body { font-family:'Inter',system-ui,sans-serif; background:var(--paper); color:var(--gray-1); }
+
+/* LOGO SVG */
+.logo-svg { width:56px; height:56px; border-radius:12px; flex-shrink:0; display:block; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+
+/* HEADER */
+.hdr { background:var(--gray-2); position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(0,0,0,.3); }
+.hdr-inner { display:flex; align-items:center; gap:14px; padding:10px 16px; }
+.hdr-text h1 { font-size:16px; font-weight:800; color:#fff; }
+.hdr-text p  { font-size:10.5px; color:rgba(255,255,255,.5); margin-top:1px; }
+
+/* TABS */
+.tabs { display:flex; background:var(--gray-1); border-top:1px solid rgba(255,255,255,.06); }
+.tab { flex:1; padding:11px 4px 9px; text-align:center; font-size:11.5px; font-weight:600;
+        color:rgba(255,255,255,.4); cursor:pointer; border:none; background:none;
+        border-bottom:2.5px solid transparent; transition:.2s; font-family:'Inter',sans-serif; }
+.tab.active { color:var(--orange); border-bottom-color:var(--orange); }
+
+/* PAGES */
+.page { display:none; padding:12px 14px 36px; max-width:520px; margin:0 auto; }
+.page.active { display:block; }
+
+/* SEARCH */
+.search-wrap { position:sticky; top:0; background:var(--paper); padding:8px 0 6px; z-index:10; }
+.search { width:100%; padding:11px 42px 11px 14px; border:1.5px solid var(--gray-6);
+           border-radius:var(--r); font-size:15px; font-family:'Inter',sans-serif;
+           background:var(--surface); color:var(--gray-1); outline:none; transition:border-color .2s; }
+.search:focus { border-color:var(--orange); }
+.search-ico { position:absolute; right:14px; top:50%; transform:translateY(-50%);
+               font-size:16px; color:var(--gray-5); pointer-events:none; }
+.search-rel { position:relative; }
+
+/* CJENIK */
+.kat-label { font-size:9.5px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase;
+              color:var(--gray-4); margin:16px 0 6px 2px; display:flex; align-items:center; gap:8px; }
+.kat-label::after { content:''; flex:1; height:1px; background:var(--gray-6); }
+
+.subkat-label { font-size:10.5px; font-weight:600; color:var(--green-d); padding:7px 14px 5px;
+                 background:var(--green-xl); border-left:3px solid var(--green);
+                 border-radius:0 var(--r-s) var(--r-s) 0; margin-bottom:2px; }
+
+.card { background:var(--surface); border-radius:var(--r); border:1px solid var(--gray-6);
+         margin-bottom:2px; box-shadow:var(--sh); overflow:hidden; }
+
+.art-row { display:grid; grid-template-columns:1fr auto; align-items:center;
+            padding:9px 14px; border-bottom:1px solid var(--gray-6); gap:8px; }
+.art-row:last-child { border-bottom:none; }
+.art-left { min-width:0; }
+.art-naziv { font-size:12.5px; font-weight:700; color:var(--gray-1);
+              white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.art-pak   { font-size:10.5px; color:var(--gray-4); margin-top:2px; }
+.vpc-box   { text-align:right; flex-shrink:0; }
+.vpc-val   { font-size:14px; font-weight:800; color:var(--gray-1); }
+.vpc-lbl   { font-size:9px; color:var(--gray-5); font-weight:600; letter-spacing:.3px; }
+
+/* KALKULATOR RABATA */
+.kcard { background:var(--surface); border-radius:var(--r); border:1px solid var(--gray-6);
+          box-shadow:var(--sh); overflow:hidden; margin-bottom:12px; }
+.kcard-hdr { padding:13px 16px; background:linear-gradient(135deg,var(--green-d),var(--green));
+              font-size:13px; font-weight:800; color:#fff; }
+.kcard-body { padding:16px; }
+
+/* Rabat slider + input */
+.rabat-row { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.rabat-display { font-size:40px; font-weight:900; color:var(--orange);
+                  min-width:80px; text-align:center; }
+.rabat-pct { font-size:20px; color:var(--orange); font-weight:700; }
+.slider-wrap { flex:1; }
+.slider { width:100%; -webkit-appearance:none; height:6px; border-radius:3px;
+           background:linear-gradient(to right, var(--orange) 0%, var(--orange) 50%, var(--gray-6) 50%);
+           outline:none; cursor:pointer; }
+.slider::-webkit-slider-thumb { -webkit-appearance:none; width:24px; height:24px;
+  border-radius:50%; background:var(--orange); cursor:pointer;
+  box-shadow:0 2px 8px rgba(224,112,32,.4); }
+.slider.blue::-webkit-slider-thumb { background:var(--blue);
+  box-shadow:0 2px 8px rgba(29,78,216,.3); }
+.slider-labels { display:flex; justify-content:space-between; font-size:10px;
+                  color:var(--gray-5); margin-top:4px; }
+
+/* Pretraga u kalkulatoru */
+.kalk-search { width:100%; padding:10px 14px; border:1.5px solid var(--gray-6);
+                border-radius:var(--r-s); font-size:14px; font-family:'Inter',sans-serif;
+                color:var(--gray-1); background:var(--surface); outline:none; margin-bottom:12px;
+                transition:border-color .2s; }
+.kalk-search:focus { border-color:var(--orange); }
+
+/* Rezultati kalkulatora */
+.kalk-art { display:grid; grid-template-columns:1fr auto auto; align-items:center;
+             gap:8px; padding:9px 14px; border-bottom:1px solid var(--gray-6); }
+.kalk-art:last-child { border-bottom:none; }
+.kalk-naziv { font-size:12px; font-weight:600; color:var(--gray-1); }
+.kalk-pak   { font-size:10px; color:var(--gray-4); margin-top:1px; }
+.kalk-vpc   { font-size:11px; color:var(--gray-5); text-align:right; }
+.kalk-cena  { font-size:14px; font-weight:800; color:var(--green-d); text-align:right;
+               background:var(--green-xl); padding:4px 8px; border-radius:6px; }
+
+/* MPC KALKULATOR */
+.param-row { display:flex; align-items:center; gap:10px; margin-bottom:12px;
+              padding:10px 14px; background:var(--gray-7); border-radius:var(--r-s);
+              border:1.5px solid var(--gray-6); }
+.param-lbl { flex:1; font-size:11px; font-weight:600; color:var(--gray-3); }
+.param-input { width:72px; padding:8px 10px; border:1.5px solid var(--gray-6);
+                border-radius:var(--r-s); font-size:16px; font-weight:800;
+                text-align:center; font-family:'Inter',sans-serif; color:var(--gray-1);
+                outline:none; transition:border-color .2s; }
+.param-input:focus { border-color:var(--orange); }
+.param-pct { font-size:14px; font-weight:700; color:var(--gray-4); }
+
+.mpc-art { padding:10px 14px; border-bottom:1px solid var(--gray-6); }
+.mpc-art:last-child { border-bottom:none; }
+.mpc-naziv { font-size:12px; font-weight:700; color:var(--gray-1); margin-bottom:6px; }
+.mpc-grid  { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; }
+.mpc-box   { text-align:center; padding:6px 4px; border-radius:7px; }
+.mpc-box .v { font-size:12px; font-weight:800; line-height:1; }
+.mpc-box .l { font-size:8.5px; font-weight:600; letter-spacing:.2px; margin-top:2px; }
+.mb-vpc  { background:var(--gray-7); }
+.mb-vpc .v,.mb-vpc .l  { color:var(--gray-3); }
+.mb-nab  { background:var(--orange-bg); }
+.mb-nab .v,.mb-nab .l  { color:var(--orange); }
+.mb-mrz  { background:var(--blue-bg); }
+.mb-mrz .v,.mb-mrz .l  { color:var(--blue); }
+.mb-mpc  { background:var(--green-xl); }
+.mb-mpc .v,.mb-mpc .l  { color:var(--green-d); }
+.mpc-pak { font-size:10px; color:var(--gray-4); margin-top:2px; }
+
+.empty { text-align:center; padding:32px; color:var(--gray-5); font-size:13px; }
+
+.formula-note { font-size:10px; color:var(--gray-4); text-align:center;
+                  margin-top:10px; line-height:1.6; }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-inner">
+    <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="3000 4000 15935 21840">
+      <polygon fill="#3D813F" points="3000.2,25853.48 18934.47,25853.48 18934.47,4014.49 3000.2,4014.49"/>
+      <path fill="white" d="M4837.33 21341.3c0,-23.91 7.29,-44.47 21.92,-61.77 14.6,-17.25 36.52,-25.89 65.76,-25.89l651.55 0c18.6,0 37.86,4.66 57.79,13.94 19.93,9.3 37.17,25.25 51.81,47.83 168.67,272.32 336.05,540.66 502.12,804.99 166.03,264.35 334.05,532.68 504.11,804.97l0 -1596.02c5.29,-23.9 15.94,-42.5 31.87,-55.78 15.95,-13.27 34.53,-19.93 55.8,-19.93l567.87 0c27.9,0 51.13,7.65 69.74,22.91 18.58,15.28 27.9,36.86 27.9,64.75l0 2793.54c0,26.6 -7.98,46.18 -23.92,58.79 -15.94,12.64 -37.85,18.93 -65.75,18.93l-635.62 0c-17.28,0 -32.56,-5.97 -45.82,-17.94 -13.3,-11.95 -27.25,-27.89 -41.85,-47.81 -176.68,-292.22 -351.37,-581.14 -524.04,-866.76 -172.69,-285.58 -348.03,-574.51 -526.03,-866.76l0 1711.6c0,29.23 -6.67,51.15 -19.92,65.75 -13.3,14.63 -37.2,21.92 -71.73,21.92l-565.88 0c-30.58,0 -52.81,-8.28 -66.76,-24.91 -13.95,-16.59 -20.92,-36.86 -20.92,-60.76l0 -2785.59z"/>
+      <path fill="white" d="M8656.98 23032.51c0,98.37 13.64,181.81 40.91,250.28 27.28,68.49 63.24,124.32 107.82,167.53 44.58,43.21 96.52,74.78 155.76,94.71 59.22,19.95 120.8,29.91 184.69,29.91 66.56,0 129.45,-11.61 188.67,-34.9 59.21,-23.26 111.14,-57.81 155.73,-103.71 44.57,-45.85 79.85,-102.66 105.82,-170.48 25.96,-67.8 38.94,-145.57 38.94,-233.34l0 -1691.15c0,-23.9 8.28,-44.51 24.91,-61.79 16.59,-17.28 38.85,-25.93 66.75,-25.93l581.82 0c30.54,0 54.46,8.95 71.73,26.89 17.26,17.94 25.9,38.2 25.9,60.78l0 1679.71c0,232.47 -34.21,427.74 -102.61,585.81 -68.43,158.1 -160.4,285.27 -275.97,381.57 -115.56,96.33 -249.41,165.37 -401.49,207.21 -152.12,41.85 -311.83,62.78 -479.21,62.78 -167.37,0 -327.45,-21.61 -480.2,-64.76 -152.77,-43.15 -286.93,-113.58 -402.49,-211.21 -115.57,-97.64 -207.57,-225.16 -275.98,-382.57 -68.42,-157.41 -102.61,-350.34 -102.61,-578.83l0 -1679.71c0,-22.58 7.6,-42.84 22.85,-60.78 15.23,-17.94 34.09,-26.89 56.64,-26.89l596.23 0c19.87,0 40.73,8.31 62.58,24.93 21.86,16.63 32.81,37.56 32.81,62.79l0 1691.15z"/>
+      <path fill="white" d="M10623.6 21341.06c0,-26.47 8.96,-47.67 26.9,-63.58 17.93,-15.88 40.16,-23.84 66.75,-23.84l2143.98 0c23.9,0 45.12,7.28 63.74,21.85 18.6,14.58 29.22,36.44 31.89,65.57l0 494.68c0,23.85 -8.31,46.7 -24.9,68.55 -16.63,21.86 -40.21,32.79 -70.73,32.79l-687.42 0 0 2181.74c0,23.94 -8.64,45.55 -25.85,64.82 -17.25,19.3 -39.77,28.92 -67.58,28.92l-584.3 0c-22.53,0 -43.73,-8.97 -63.6,-26.94 -19.87,-17.92 -29.79,-40.22 -29.79,-66.8l0 -2181.74 -685.44 0c-26.59,0 -48.82,-8.59 -66.75,-25.81 -17.94,-17.22 -26.9,-42.4 -26.9,-75.53l0 -494.68z"/>
+      <path fill="white" d="M14058.71 22184.16c-25.25,67.73 -50.82,140.81 -76.71,219.17 -25.91,78.4 -51.5,157.41 -76.72,237.11 -25.24,79.71 -50.81,158.41 -76.7,236.13 -25.92,77.69 -51.5,150.43 -76.72,218.17l611.71 0 -304.86 -910.58zm-362.65 -852.82c1.32,-7.97 5.64,-16.59 12.96,-25.89 7.29,-9.28 16.25,-17.94 26.9,-25.91 10.62,-7.98 21.91,-14.26 33.87,-18.93 11.96,-4.64 23.23,-6.96 33.87,-6.96l510.1 0c22.56,0 41.84,6.96 57.77,20.91 15.95,13.95 27.9,26.25 35.87,36.86l49.82 113.57 1046.08 2697.91c10.62,26.58 8.63,48.16 -5.97,64.76 -14.64,16.62 -39.85,24.9 -75.73,24.9l-571.86 0c-30.57,0 -54.13,-5.64 -70.73,-16.94 -16.62,-11.27 -29.57,-30.2 -38.84,-56.78 -26.6,-67.75 -52.49,-135.16 -77.72,-202.25 -25.25,-67.06 -50.5,-134.49 -75.72,-202.24l-1058.04 0c-25.24,67.75 -50.8,135.18 -76.71,202.24 -25.91,67.09 -51.49,134.5 -76.71,202.25 -17.28,49.16 -51.16,73.72 -101.62,73.72l-587.8 0c-25.25,0 -46.17,-6.63 -62.77,-19.92 -16.61,-13.26 -19.61,-33.19 -8.96,-59.78l1081.94 -2801.52z"/>
+      <path fill="white" d="M15630.78 21339.32c0,-23.92 7.98,-44.49 23.91,-61.78 15.95,-17.24 37.86,-25.9 65.75,-25.9l589.79 0c22.58,0 43.16,7.98 61.77,23.91 18.59,15.95 28.56,37.2 29.89,63.77l0 2167.87 1095.9 0c23.91,0 44.48,7.98 61.76,23.92 17.26,15.94 25.91,37.87 25.91,65.75l0 524.04c0,22.61 -7.66,43.19 -22.91,61.78 -15.3,18.61 -36.86,28.57 -64.76,29.88l-1779.34 0c-58.47,0 -87.67,-29.2 -87.67,-87.67l0 -2785.57z"/>
+      <path fill="white" d="M10161.78 13253.44c-800.26,-625.62 -1842.78,-1341.75 -2353.19,-1659.25 -1861.26,-815.3 -3019.68,1476.81 -1519.32,2534.68 -1506.81,1058.16 -316.63,3418.68 1515.11,2538.08 589.87,-282.81 1466.47,-943.12 2357.4,-1654.37 -709,888.32 -1367.65,1734.79 -1713.19,2288.59 -815.51,1859.8 1477.48,3019.1 2537.1,1517.96 1057.67,1506.71 3417.52,318.28 2537.9,-1513.15 -278.22,-581.57 -900.52,-1423.07 -1593.88,-2293.4 870.62,691.98 1676.06,1320.06 2221.96,1660.34 1860.66,815.78 3019.68,-1477.21 1518.24,-2536.92 1506.6,-1057.78 317.5,-3418.5 -1515.22,-2537.91 -589.26,282.93 -1335.1,944.62 -2224.98,1655.35 691.5,-870.91 1209.14,-1702.06 1549.71,-2248.23 815.52,-1859.81 -1477.3,-3019.39 -2536.92,-1517.56 -1057.77,-1506.71 -3413.11,-320.83 -2538.08,1513.55 258.76,542.38 1132.42,1453.85 1757.36,2252.24z"/>
+    </svg>
+    <div class="hdr-text">
+      <h1>NUTAL d.o.o.</h1>
+      <p>Maloprodajni cjenik · VPC bez PDV-a · od 16.04.2026.</p>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="nav('cjenik',this)">Cjenik</button>
+    <button class="tab" onclick="nav('rabat',this)">Rabat</button>
+    <button class="tab" onclick="nav('mpc',this)">MPC</button>
+  </div>
+</div>
+
+<div id="page-cjenik" class="page active"></div>
+<div id="page-rabat"  class="page"></div>
+<div id="page-mpc"    class="page"></div>
+
+<script>
+const D = [{"kat": "DRVO", "sub": "Zaštitni premazi za drvo", "rb": "1", "naziv": "Drvocid AQ Bezbojni 💧", "pak": "5 l", "vpc": 6.25}, {"kat": "DRVO", "sub": "Zaštitni premazi za drvo", "rb": "", "naziv": "Drvocid AQ Bezbojni 💧", "pak": "10 l", "vpc": 12.5}, {"kat": "DRVO", "sub": "Zaštitni premazi za drvo", "rb": "2", "naziv": "Drvocid AQ Zeleni 💧", "pak": "5 l", "vpc": 6.25}, {"kat": "DRVO", "sub": "Zaštitni premazi za drvo", "rb": "", "naziv": "Drvocid AQ Zeleni 💧", "pak": "10 l", "vpc": 12.5}, {"kat": "DRVO", "sub": "Premazi za drvo na bazi prirodnog ulja", "rb": "3", "naziv": "FIRNIS", "pak": "1 l", "vpc": 11.95}, {"kat": "DRVO", "sub": "Premazi za drvo na bazi prirodnog ulja", "rb": "", "naziv": "FIRNIS", "pak": "5 l", "vpc": null}, {"kat": "DRVO", "sub": "Premazi za drvo na bazi prirodnog ulja", "rb": "4", "naziv": "LANENO ULJE", "pak": "0,5 l", "vpc": 7.0}, {"kat": "DRVO", "sub": "Premazi za drvo na bazi prirodnog ulja", "rb": "", "naziv": "LANENO ULJE", "pak": "1 l", "vpc": 12.8}, {"kat": "DRVO", "sub": "Premazi za drvo na bazi prirodnog ulja", "rb": "", "naziv": "LANENO ULJE", "pak": "5 l", "vpc": 62.2}, {"kat": "DRVO", "sub": "Bezbojni lakovi za drvo", "rb": "5", "naziv": "ŠEJLIN – lak za čamce", "pak": "0,2 l", "vpc": 3.35}, {"kat": "DRVO", "sub": "Bezbojni lakovi za drvo", "rb": "", "naziv": "ŠEJLIN – lak za čamce", "pak": "0,75 l", "vpc": 6.6}, {"kat": "DRVO", "sub": "Bezbojni lakovi za drvo", "rb": "", "naziv": "ŠEJLIN – lak za čamce", "pak": "4 l", "vpc": 34.2}, {"kat": "DRVO", "sub": "Bezbojni lakovi za drvo", "rb": "6", "naziv": "LAK ZA PARKET 1K", "pak": "0,75 l", "vpc": 13.5}, {"kat": "DRVO", "sub": "Bezbojni lakovi za drvo", "rb": "", "naziv": "LAK ZA PARKET 1K", "pak": "5 l", "vpc": 79.0}, {"kat": "DRVO", "sub": "Bezbojni lakovi za drvo", "rb": "7", "naziv": "LAK ZA PARKET 2K", "pak": "0,5 + 0,5 l", "vpc": 17.9}, {"kat": "DRVO", "sub": "Bezbojni lakovi za drvo", "rb": "", "naziv": "LAK ZA PARKET 2K", "pak": "1 + 1 l", "vpc": 34.1}, {"kat": "DRVO", "sub": "Temeljni premazi za drvo", "rb": "8", "naziv": "NUCEL – nitro temelj", "pak": "0,75 l", "vpc": 9.7}, {"kat": "DRVO", "sub": "Temeljni premazi za drvo", "rb": "", "naziv": "NUCEL – nitro temelj", "pak": "5 l", "vpc": 59.0}, {"kat": "DRVO", "sub": "Temeljni premazi za drvo", "rb": "9", "naziv": "NUCEL temelj za suho brušenje bijeli", "pak": "0,75 l", "vpc": 9.7}, {"kat": "DRVO", "sub": "Temeljni premazi za drvo", "rb": "", "naziv": "NUCEL temelj za suho brušenje bijeli", "pak": "5 l", "vpc": 59.0}, {"kat": "DRVO", "sub": "Bezbojni lakovi za drvo", "rb": "10", "naziv": "NUCEL – nitro lak sjajni", "pak": "0,75 l", "vpc": 9.7}, {"kat": "DRVO", "sub": "Bezbojni lakovi za drvo", "rb": "", "naziv": "NUCEL – nitro lak sjajni", "pak": "5 l", "vpc": 59.0}, {"kat": "DRVO", "sub": "Bezbojni lakovi za drvo", "rb": "11", "naziv": "NUCEL – nitro lak mat/polumat", "pak": "0,75 l", "vpc": 9.7}, {"kat": "DRVO", "sub": "Bezbojni lakovi za drvo", "rb": "", "naziv": "NUCEL – nitro lak mat/polumat", "pak": "5 l", "vpc": 59.0}, {"kat": "DRVO", "sub": "Lazure i lak lazure", "rb": "12", "naziv": "AMELIN – lazur", "pak": "0,75 l", "vpc": 6.4}, {"kat": "DRVO", "sub": "Lazure i lak lazure", "rb": "", "naziv": "AMELIN – lazur", "pak": "4 l", "vpc": 28.35}, {"kat": "DRVO", "sub": "Lazure i lak lazure", "rb": "13", "naziv": "AMELIN – lak lazur", "pak": "0,75 l", "vpc": 7.2}, {"kat": "DRVO", "sub": "Lazure i lak lazure", "rb": "", "naziv": "AMELIN – lak lazur", "pak": "4 l", "vpc": 35.6}, {"kat": "DRVO", "sub": "Lazure i lak lazure", "rb": "14", "naziv": "LESTON – lazur s voskom", "pak": "0,75 l", "vpc": 8.5}, {"kat": "DRVO", "sub": "Lazure i lak lazure", "rb": "", "naziv": "LESTON – lazur s voskom", "pak": "5 l", "vpc": 48.15}, {"kat": "DRVO", "sub": "Lazure i lak lazure", "rb": "15", "naziv": "LESTOP – lak lazur s voskom", "pak": "0,75 l", "vpc": 11.0}, {"kat": "DRVO", "sub": "Temeljni premazi za drvo", "rb": "16", "naziv": "Impregnator H2O 💧", "pak": "0,75 l", "vpc": 8.0}, {"kat": "DRVO", "sub": "Lazure i lak lazure", "rb": "17", "naziv": "Lazur H2O (11 nijansi) 💧", "pak": "0,75 l", "vpc": 11.3}, {"kat": "DRVO", "sub": "Bezbojni lakovi za drvo", "rb": "18", "naziv": "Lak H2O 💧", "pak": "0,75 l", "vpc": 10.75}, {"kat": "METAL", "sub": "Temeljne antikorozivne boje", "rb": "19", "naziv": "TEMAL – temeljna boja", "pak": "0,2 kg", "vpc": 3.2}, {"kat": "METAL", "sub": "Temeljne antikorozivne boje", "rb": "", "naziv": "TEMAL – temeljna boja", "pak": "1 kg", "vpc": 7.8}, {"kat": "METAL", "sub": "Temeljne antikorozivne boje", "rb": "", "naziv": "TEMAL – temeljna boja", "pak": "5 kg", "vpc": 36.8}, {"kat": "METAL", "sub": "Temeljne antikorozivne boje", "rb": "20", "naziv": "KENOTEM – standardni temelj", "pak": "0,2 kg", "vpc": 2.9}, {"kat": "METAL", "sub": "Temeljne antikorozivne boje", "rb": "", "naziv": "KENOTEM – standardni temelj", "pak": "1 kg", "vpc": 6.6}, {"kat": "METAL", "sub": "Temeljne antikorozivne boje", "rb": "", "naziv": "KENOTEM – standardni temelj", "pak": "5 kg", "vpc": 30.3}, {"kat": "METAL", "sub": "Temeljne antikorozivne boje", "rb": "21", "naziv": "DURONUT 1K epoxy primer", "pak": "1 kg", "vpc": 11.9}, {"kat": "METAL", "sub": "Temeljne antikorozivne boje", "rb": "", "naziv": "DURONUT 1K epoxy primer", "pak": "5 kg", "vpc": 54.5}, {"kat": "METAL", "sub": "Temeljne antikorozivne boje", "rb": "22", "naziv": "Multiprimer H2O Bijeli 💧", "pak": "0,75 l", "vpc": 12.8}, {"kat": "METAL", "sub": "Temeljne antikorozivne boje", "rb": "", "naziv": "Multiprimer H2O Bijeli 💧", "pak": "5 kg", "vpc": null}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "23", "naziv": "NIDALIN – emajl lak", "pak": "0,2 l", "vpc": 3.35}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "", "naziv": "NIDALIN – emajl lak", "pak": "0,75 l", "vpc": 8.4}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "", "naziv": "NIDALIN – emajl lak", "pak": "5 l", "vpc": 51.5}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "24", "naziv": "NUCEL – nitro emajl", "pak": "0,2 l", "vpc": 3.2}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "", "naziv": "NUCEL – nitro emajl", "pak": "0,75 l", "vpc": 9.7}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "", "naziv": "NUCEL – nitro emajl", "pak": "5 l", "vpc": 59.0}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "25", "naziv": "FADALIN – emajl sjajni", "pak": "0,2 l", "vpc": 3.35}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "", "naziv": "FADALIN – emajl sjajni", "pak": "0,75 l", "vpc": 9.9}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "", "naziv": "FADALIN – emajl sjajni", "pak": "5 l", "vpc": 60.0}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "26", "naziv": "FADALIN RAL9006", "pak": "0,75 l", "vpc": 12.2}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "", "naziv": "FADALIN RAL9006", "pak": "5 l", "vpc": 77.0}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "27", "naziv": "FADALIN – emajl mat/polumat", "pak": "0,75 l", "vpc": 10.3}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "", "naziv": "FADALIN – emajl mat/polumat", "pak": "5 l", "vpc": 62.8}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "28", "naziv": "FADALIN 3 u 1", "pak": "0,75 l", "vpc": 11.85}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "", "naziv": "FADALIN 3 u 1", "pak": "5 l", "vpc": 73.9}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "29", "naziv": "FADALIN 3 u 1 antik", "pak": "1 kg", "vpc": 11.7}, {"kat": "METAL", "sub": "Emajl lakovi", "rb": "30", "naziv": "Emajl H2O (8 nijansi) 💧", "pak": "0,75 l", "vpc": 12.95}, {"kat": "METAL", "sub": "Lakovi za radijatore", "rb": "31", "naziv": "NIDALIN – lak za radijatore", "pak": "0,2 l", "vpc": 3.35}, {"kat": "METAL", "sub": "Lakovi za radijatore", "rb": "", "naziv": "NIDALIN – lak za radijatore", "pak": "0,75 l", "vpc": 8.8}, {"kat": "METAL", "sub": "Lakovi za radijatore", "rb": "32", "naziv": "Emajl H2O za radijatore 💧", "pak": "0,75 l", "vpc": 13.55}, {"kat": "ZID", "sub": "", "rb": "33", "naziv": "SADEX – fasadna disperzivna boja", "pak": "0,75 l", "vpc": 7.0}, {"kat": "ZID", "sub": "", "rb": "", "naziv": "SADEX – fasadna disperzivna boja", "pak": "5 kg", "vpc": 33.6}, {"kat": "ZID", "sub": "", "rb": "34", "naziv": "MASNA BOJA", "pak": "0,75 l", "vpc": 7.5}, {"kat": "ZID", "sub": "", "rb": "", "naziv": "MASNA BOJA", "pak": "5 l", "vpc": 33.0}, {"kat": "BETON", "sub": "", "rb": "35", "naziv": "BILTON – boja za beton", "pak": "1 kg", "vpc": 7.3}, {"kat": "BETON", "sub": "", "rb": "", "naziv": "BILTON – boja za beton", "pak": "5 kg", "vpc": 35.3}, {"kat": "BETON", "sub": "", "rb": "36", "naziv": "BOJA ZA BAZEN", "pak": "1 kg", "vpc": 8.5}, {"kat": "BETON", "sub": "", "rb": "", "naziv": "BOJA ZA BAZEN", "pak": "5 kg", "vpc": 39.7}, {"kat": "OSTALO", "sub": "", "rb": "37", "naziv": "RAZRJEĐIVAČ ULJNI", "pak": "1 l", "vpc": 4.8}, {"kat": "OSTALO", "sub": "", "rb": "", "naziv": "RAZRJEĐIVAČ ULJNI", "pak": "5 l", "vpc": 23.0}, {"kat": "OSTALO", "sub": "", "rb": "38", "naziv": "RAZRJEĐIVAČ NITRO", "pak": "0,5 l", "vpc": 2.3}, {"kat": "OSTALO", "sub": "", "rb": "", "naziv": "RAZRJEĐIVAČ NITRO", "pak": "1 l", "vpc": 3.6}, {"kat": "OSTALO", "sub": "", "rb": "", "naziv": "RAZRJEĐIVAČ NITRO", "pak": "5 l", "vpc": 17.4}, {"kat": "OSTALO", "sub": "", "rb": "39", "naziv": "RAZRJEĐIVAČ 3 u 1", "pak": "0,5 l", "vpc": 2.7}, {"kat": "OSTALO", "sub": "", "rb": "", "naziv": "RAZRJEĐIVAČ 3 u 1", "pak": "1 l", "vpc": 5.6}, {"kat": "OSTALO", "sub": "", "rb": "40", "naziv": "DURONUT 100 razrjeđivač", "pak": "1 l", "vpc": 5.4}, {"kat": "OSTALO", "sub": "", "rb": "", "naziv": "DURONUT 100 razrjeđivač", "pak": "5 l", "vpc": 15.0}, {"kat": "OSTALO", "sub": "Sredstva za zaštitu", "rb": "41", "naziv": "LI-cor 10 – sredstvo za koroziju", "pak": "1 l", "vpc": 4.2}];
+
+const KAT_ICO = {DRVO:'🪵',METAL:'⚙️',ZID:'🧱',BETON:'🏗',OSTALO:'📦'};
+const fmt = v => v != null ? v.toFixed(2) : '—';
+const fmtR = v => (Math.round(v * 10) / 10).toFixed(2); // zaokruži na 0.10
+
+function nav(page, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+}
+
+// Grupiraj artikle
+function grupuj(arts) {
+  const res = {};
+  for (const a of arts) {
+    if (!res[a.kat]) res[a.kat] = {};
+    if (!res[a.kat][a.sub]) res[a.kat][a.sub] = [];
+    res[a.kat][a.sub].push(a);
+  }
+  return res;
+}
+
+// ── CJENIK ──
+function buildCjenik(q='') {
+  const ql = q.toLowerCase().trim();
+  const arts = ql
+    ? D.filter(a => a.naziv.toLowerCase().includes(ql) || a.pak.toLowerCase().includes(ql))
+    : D;
+
+  if (!arts.length) {
+    document.getElementById('page-cjenik').innerHTML =
+      '<div class="search-wrap"><div class="search-rel"><input class="search" placeholder="Pretraži proizvod..." oninput="buildCjenik(this.value)" value="'+q+'" autofocus><span class="search-ico">🔍</span></div></div><div class="empty">Nema rezultata za "'+q+'"</div>';
+    return;
+  }
+
+  let h = `<div class="search-wrap">
+    <div class="search-rel">
+      <input class="search" placeholder="Pretraži proizvod..." oninput="buildCjenik(this.value)" value="${q}">
+      <span class="search-ico">🔍</span>
+    </div>
+  </div>`;
+
+  if (ql) {
+    // Flat lista
+    h += '<div class="card">';
+    for (const a of arts) {
+      if (!a.vpc) continue;
+      h += artRow(a);
+    }
+    h += '</div>';
+  } else {
+    // Grupirano
+    const grupe = grupuj(D);
+    for (const kat of ['DRVO','METAL','ZID','BETON','OSTALO']) {
+      if (!grupe[kat]) continue;
+      h += `<div class="kat-label">${KAT_ICO[kat]||''} ${kat}</div>`;
+      for (const [sub, sarts] of Object.entries(grupe[kat])) {
+        if (sub) h += `<div class="subkat-label">${sub}</div>`;
+        h += '<div class="card">';
+        for (const a of sarts) {
+          if (!a.vpc) continue;
+          h += artRow(a);
+        }
+        h += '</div>';
+      }
+    }
+  }
+  document.getElementById('page-cjenik').innerHTML = h;
+}
+
+function artRow(a) {
+  return `<div class="art-row">
+    <div class="art-left">
+      <div class="art-naziv">${a.naziv}</div>
+      <div class="art-pak">${a.pak}</div>
+    </div>
+    <div class="vpc-box">
+      <div class="vpc-val">${fmt(a.vpc)}</div>
+      <div class="vpc-lbl">KM</div>
+    </div>
+  </div>`;
+}
+
+// ── KALKULATOR RABATA ──
+let rabat = 15;
+
+function buildRabat(q='') {
+  const ql = q.toLowerCase().trim();
+  const arts = ql
+    ? D.filter(a => a.naziv.toLowerCase().includes(ql) || a.pak.toLowerCase().includes(ql))
+    : D;
+
+  const pct = Math.round(rabat);
+  const bgPct = pct + '%';
+
+  let h = `<div class="kcard">
+    <div class="kcard-hdr">🏷 Kalkulator rabata</div>
+    <div class="kcard-body">
+      <div class="rabat-row">
+        <div>
+          <div class="rabat-display">${pct}<span class="rabat-pct">%</span></div>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" class="slider" id="rabatSlider" min="5" max="35" step="1" value="${pct}"
+            style="background:linear-gradient(to right,var(--orange) 0%,var(--orange) ${((pct-5)/30)*100}%,var(--gray-6) ${((pct-5)/30)*100}%,var(--gray-6) 100%)"
+            oninput="updateRabat(this.value)">
+          <div class="slider-labels"><span>5%</span><span>10%</span><span>15%</span><span>20%</span><span>25%</span><span>30%</span><span>35%</span></div>
+        </div>
+      </div>
+      <input class="kalk-search" placeholder="Pretraži proizvod..." oninput="buildRabat(this.value)" value="${q}">
+    </div>
+  </div>
+  <div class="kcard">
+    <div class="kcard-hdr">📋 Cijene s rabatom od ${pct}%</div>
+    <div class="kcard-body" style="padding:0">`;
+
+  if (!arts.length) {
+    h += '<div class="empty">Nema rezultata</div>';
+  } else {
+    // Grupirano ili flat
+    if (ql) {
+      for (const a of arts) {
+        if (!a.vpc) continue;
+        const cena = a.vpc * (1 - rabat/100);
+        h += kalkRow(a, cena);
+      }
+    } else {
+      const grupe = grupuj(arts.filter(a=>a.vpc));
+      for (const kat of ['DRVO','METAL','ZID','BETON','OSTALO']) {
+        if (!grupe[kat]) continue;
+        h += `<div style="padding:8px 14px 4px;font-size:9.5px;font-weight:700;letter-spacing:1px;color:var(--gray-4);background:var(--gray-7);text-transform:uppercase">${KAT_ICO[kat]||''} ${kat}</div>`;
+        for (const [sub, sarts] of Object.entries(grupe[kat])) {
+          for (const a of sarts) {
+            if (!a.vpc) continue;
+            const cena = a.vpc * (1 - rabat/100);
+            h += kalkRow(a, cena);
+          }
+        }
+      }
+    }
+  }
+
+  h += '</div></div>';
+  document.getElementById('page-rabat').innerHTML = h;
+}
+
+function kalkRow(a, cena) {
+  return `<div class="kalk-art">
+    <div>
+      <div class="kalk-naziv">${a.naziv}</div>
+      <div class="kalk-pak">${a.pak}</div>
+    </div>
+    <div class="kalk-vpc">${fmt(a.vpc)}<br><span style="font-size:9px">VPC</span></div>
+    <div class="kalk-cena">${cena.toFixed(2)}<br><span style="font-size:9px;font-weight:600">KM</span></div>
+  </div>`;
+}
+
+function updateRabat(val) {
+  rabat = parseFloat(val);
+  const q = document.querySelector('#page-rabat .kalk-search')?.value || '';
+  buildRabat(q);
+}
+
+// ── MPC KALKULATOR ──
+let mpcRabat = 15, mpcMarza = 30, mpcPdv = 17;
+
+function buildMpc(q='') {
+  const ql = q.toLowerCase().trim();
+  const arts = ql
+    ? D.filter(a => a.naziv.toLowerCase().includes(ql) || a.pak.toLowerCase().includes(ql))
+    : D;
+
+  let h = `<div class="kcard">
+    <div class="kcard-hdr">💰 Kalkulator MPC</div>
+    <div class="kcard-body">
+      <div class="param-row" style="flex-direction:column;align-items:stretch;gap:6px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="param-lbl" style="margin:0">Rabat kupcu</div>
+          <div style="font-size:28px;font-weight:900;color:var(--orange)">${mpcRabat}<span style="font-size:15px">%</span></div>
+        </div>
+        <input type="range" class="slider" min="5" max="35" step="1" value="${mpcRabat}"
+          style="background:linear-gradient(to right,var(--orange) 0%,var(--orange) ${((mpcRabat-5)/30)*100}%,var(--gray-6) ${((mpcRabat-5)/30)*100}%,var(--gray-6) 100%)"
+          oninput="mpcRabat=+this.value;buildMpc(document.querySelector('#page-mpc .kalk-search')?.value||'')">
+        <div class="slider-labels"><span>5%</span><span>10%</span><span>15%</span><span>20%</span><span>25%</span><span>30%</span><span>35%</span></div>
+      </div>
+      <div class="param-row" style="flex-direction:column;align-items:stretch;gap:6px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="param-lbl" style="margin:0">Marža trgovca</div>
+          <div style="font-size:28px;font-weight:900;color:var(--blue)">${mpcMarza}<span style="font-size:15px">%</span></div>
+        </div>
+        <input type="range" class="slider" min="10" max="60" step="1" value="${mpcMarza}"
+          style="background:linear-gradient(to right,var(--blue) 0%,var(--blue) ${((mpcMarza-10)/50)*100}%,var(--gray-6) ${((mpcMarza-10)/50)*100}%,var(--gray-6) 100%)"
+          class="slider blue" oninput="mpcMarza=+this.value;buildMpc(document.querySelector('#page-mpc .kalk-search')?.value||'')">
+        <div class="slider-labels"><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span><span>60%</span></div>
+      </div>
+      <div class="param-row" style="background:#f5f5f3">
+        <div class="param-lbl">PDV</div>
+        <div style="font-size:20px;font-weight:700;color:var(--gray-4)">17%</div>
+        <div style="font-size:10px;color:var(--gray-5);margin-left:auto">fiksno</div>
+      </div>
+      <input class="kalk-search" placeholder="Pretraži proizvod..." oninput="buildMpc(this.value)" value="${q}">
+      <div class="formula-note">
+        MPC = VPC × (1 − rabat%) × (1 + marža%) × (1 + PDV%) · zaokruženo na 0,10 KM
+      </div>
+    </div>
+  </div>
+  <div class="kcard">
+    <div class="kcard-hdr" style="display:grid;grid-template-columns:1fr repeat(4,auto);gap:4px;align-items:center;padding:10px 14px">
+      <span style="font-size:11px">Artikal</span>
+      <span style="font-size:9px;text-align:center;opacity:.8">VPC</span>
+      <span style="font-size:9px;text-align:center;opacity:.8">Nab.</span>
+      <span style="font-size:9px;text-align:center;opacity:.8">+Mrž</span>
+      <span style="font-size:9px;text-align:center;font-weight:900">MPC</span>
+    </div>
+    <div style="padding:0">`;
+
+  if (!arts.length) {
+    h += '<div class="empty">Nema rezultata</div>';
+  } else {
+    const toRender = ql ? arts.filter(a=>a.vpc) : D.filter(a=>a.vpc);
+    let lastKat = '';
+    for (const a of toRender) {
+      if (!a.vpc) continue;
+      if (!ql && a.kat !== lastKat) {
+        h += `<div style="padding:7px 14px 4px;font-size:9.5px;font-weight:700;letter-spacing:1px;color:var(--gray-4);background:var(--gray-7);text-transform:uppercase">${KAT_ICO[a.kat]||''} ${a.kat}</div>`;
+        lastKat = a.kat;
+      }
+      const nab = a.vpc * (1 - mpcRabat/100);
+      const mrz = nab * (1 + mpcMarza/100);
+      const pdv = mrz * (1 + mpcPdv/100);
+      const mpc = Math.round(pdv / 0.1) * 0.1;
+      h += `<div class="mpc-art">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+          <div>
+            <div class="mpc-naziv">${a.naziv}</div>
+            <div class="mpc-pak">${a.pak}</div>
+          </div>
+          <div class="mpc-grid" style="grid-template-columns:repeat(4,56px)">
+            <div class="mpc-box mb-vpc"><div class="v">${fmt(a.vpc)}</div><div class="l">VPC</div></div>
+            <div class="mpc-box mb-nab"><div class="v">${nab.toFixed(2)}</div><div class="l">−${mpcRabat}%</div></div>
+            <div class="mpc-box mb-mrz"><div class="v">${mrz.toFixed(2)}</div><div class="l">+${mpcMarza}%</div></div>
+            <div class="mpc-box mb-mpc"><div class="v">${mpc.toFixed(2)}</div><div class="l">MPC</div></div>
+          </div>
+        </div>
+      </div>`;
+    }
+  }
+
+  h += '</div></div>';
+  document.getElementById('page-mpc').innerHTML = h;
+}
+
+// Init
+buildCjenik();
+buildRabat();
+buildMpc();
+</script>
+</body>
+</html>
